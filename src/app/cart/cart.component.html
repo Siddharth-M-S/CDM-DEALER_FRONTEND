@@ -1,0 +1,170 @@
+<!-- <div class="container containercart">
+  <div class="cart">
+  <h1 class="yourcart">YOUR CART</h1>
+  <div *ngIf="cartItems.length === 0" class="empty">
+  <p>Cart is empty.</p>
+  </div>
+   
+
+
+  
+ <div  class="car-box">
+    <div *ngFor="let car of cartItems" class="car-item">
+    <div class="car-img">
+    <h4><i>{{ car.model }}</i></h4>
+    </div>
+     
+
+  <div class="car-details1">
+    <p><strong>Manufacturer:</strong> {{ car.name}}</p>
+    <p><strong>Year:</strong> {{ car.car.year }}</p>
+    <p><strong>Price:</strong> ₹{{ car.car.price | number }}</p>
+    <p><strong>Color:</strong> {{ car.car.colors }}</p>
+    </div>
+    <div class="car-details2">
+    <p><strong>No of Seater:</strong> {{ car.car.seaters }}</p>
+    <p><strong>Quantity:</strong> {{ car.quantity }}</p>
+    <p><strong>Total Price: </strong>{{ car.quantity * car.car.price}}</p>
+    </div>
+    </div> 
+    <h3>Total Amount: ₹{{ totalAmount | number }}</h3>
+    <button (click)="placeOrder()" [disabled]="cartItems.length === 0"><b>PLACE ORDER</b></button>
+ </div>
+      <div *ngIf="orderConfirmed" class="popup">
+  <div class="popup-content">
+  <h2>Your Order Summary</h2>
+  <p><strong>Order ID:</strong> {{ orderID }}</p>
+  <p><strong>Ordered Date:</strong> {{ orderDate | date: 'dd/MM/yyyy' }}</p>
+  <p><strong>Expected Delivery Date:</strong> {{ expectedDeliveryDate | date: 'dd/MM/yyyy' }}</p>
+  <p><label for="addr"><strong>Address:</strong></label></p>
+  <input type="text" name="addr" id="addr" [(ngModel)]="address" (input)="addressError = false" required />
+  <p *ngIf="addressError" class="error">Address is required!</p>
+  <hr>
+   
+          <div *ngFor="let car of cartItems">
+  <div class="order-item">
+  <img [src]="car.imgUrl" alt="{{ car.model }}" width="200" />
+  <p><b>{{ car.model }}</b></p>
+  <p>Qty: <b>{{ car.quantity }}</b></p>
+  <p>Price: <b>₹{{ car.quantity * car.price | number }}</b></p>
+  </div>
+  </div>
+  <h3><strong>Total Price: ₹{{ totalAmount | number }}</strong></h3>
+  <div class="popup-buttons">
+  <button (click)="goBackToCart()">Back</button>
+  <button (click)="confirmOrder()">Confirm</button>
+  </div>
+  </div>
+  </div>
+
+
+
+
+  </div>
+  </div> -->
+
+
+
+
+
+
+
+
+
+  <div class="container containercart">
+    <div class="cart">
+      <h1 class="yourcart">YOUR CART</h1>
+      <div *ngIf="carts.length === 0" class="empty">
+      <h2><p>Cart is empty.</p></h2>  
+      </div>
+   
+      <div  class="car-box">
+        <div *ngFor="let car of carts; " class="car-item">
+          <div class="car-img">
+            <h4><i>{{ car.model }}</i></h4>
+            <!-- <img [src]="car.imgUrl" alt="{{ car.model }}" width="500" height="400" /> -->
+            <!-- <img src="assets/carImages.jpg" alt="Lamborghini Revuelto" width="500px"/>
+              -->
+
+
+              <img src="assets/triber.jpg" alt="Lamborghini Revuelto" width="250px"/>
+          </div>
+   
+          <div class="car-details1">
+            <p><strong>Manufacturer:</strong> {{ car.car.name }}</p>
+            <p><strong>Year:</strong> {{ car.car.year }}</p>
+            <p><strong>Price:</strong> ₹{{ car.car.price | number }}</p>
+            <p><strong>Color:</strong> {{ car.car.colors }}</p>
+          </div>
+          <div class="car-details2">
+            <p><strong>No of Seater:</strong> {{ car.car.seaters}}</p>
+            <p><strong>Quantity:</strong> {{ car.quantity }}</p>
+            <p><strong>Total Price: </strong>{{ car.quantity * car.car.price}}</p>
+         
+          </div>
+          <div class="icon"><mat-icon class="delete-icon" (click)="removeItem(car.id);updateAvail(car.quantity,car.car.id)">delete</mat-icon></div>
+        </div>
+        
+        <h3>Total Amount: ₹{{ totalAmount | number }}</h3>
+        <button (click)="placeOrder()" [disabled]="carts.length === 0"><b>PLACE ORDER</b></button>
+      </div>
+   
+      <div *ngIf="orderConfirmed" class="popup">
+        <div class="popup-content">
+          <h2>Your Order Summary</h2>
+          <p><strong>Order Date:</strong> {{ orderDate | date: 'dd/MM/yyyy' }}</p>
+          <p><strong>Expected Delivery Date:</strong> {{ expectedDeliveryDate | date: 'dd/MM/yyyy' }}</p>
+          <p><label for="addr"><strong>Address:</strong></label></p>
+          <input type="text" name="addr" id="addr" [(ngModel)]="address" (input)="addressError = false" required />
+          <p *ngIf="addressError" class="error">Address is required!</p>
+   
+          <hr>
+   
+          <div *ngFor="let car of carts">
+       
+            <div class="order-item">
+              <!-- <img [src]="car.imgUrl" alt="{{ car.name }}" width="200" /> -->
+    
+              <img src="assets/carImages.jpg" alt="Lamborghini Revuelto" width="500px"/>
+
+
+
+
+              <p><b>{{ car.car.name}}</b></p>
+              <p>Qty: <b>{{ car.quantity }}</b></p>
+              <p>Price: <b>₹{{ car.quantity * car.car.price | number }}</b></p>
+            </div>
+          </div>
+          <h3><strong>Total Price: ₹{{ totalAmount | number }}</strong></h3>
+          <div class="popup-buttons">
+            <button (click)="goBackToCart()">Back</button>
+            <!-- <button (click)="confirmOrder()">Confirm</button> -->
+            <button (click)="popOpen()">Confirm</button>
+
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="paymentPopup" class="popup">
+        <div class="popup-content">
+          <h2>Payment</h2>
+          <div *ngFor="let car of cartItems">
+            <p><b>{{ car.model }}</b> - Qty: <b>{{ car.quantity }}</b></p>
+          </div>
+          <h3><strong>Total Price: ₹{{ totalAmount | number }}</strong></h3>
+          <div class="popup-buttons">
+            <button (click)="payNow()">Pay Now</button>
+          </div>
+        </div>
+      </div>
+   
+      <div *ngIf="paymentSuccess" class="popup">
+        <div class="popup-content">
+          <h2>Payment Successful!</h2>
+          <p>Your order has been placed successfully.</p>
+          <!-- <button (click)="close()">Ok</button> -->
+        </div>
+      </div>
+
+    </div>
+  </div>

@@ -1,0 +1,34 @@
+<div class="container containerhist">
+  <div class="history">
+    <br>
+  <h1 >ORDER HISTORY</h1>
+    <div *ngIf="ordersList.length === 0" class="empty">
+     <h2 style="color: white;"><p>No orders found. Please place an order first.</p></h2> 
+    </div>
+  
+    <div *ngIf="ordersList.length > 0" class="order-history">
+      <div *ngFor="let order of ordersList" class="order-item">
+        <div class="order-header">
+          <h4>Order ID: {{ order.id }}</h4>
+          <p><strong>Order Date:</strong> {{ order.orderDate | date: 'dd/MM/yyyy' }}</p>
+          <h3>Total Amount: ₹{{ order.totalPrice| number }}</h3>
+          <button (click)="downloadPdf(order.id)">Download PDF</button>
+        </div>
+  
+        <div class="order-details">
+          <br>
+          <h4>Ordered Cars:</h4>
+          <br>
+          <div *ngFor="let car of order.items" class="order-car">
+            <!-- <img [src]="car.imgUrl" alt="{{ car.model }}" width="120" height="70" /> -->
+             <tr>
+           <td> <p><strong>{{ car.car.name }}</strong></p></td>
+          <td>  <p>Quantity: {{ car.quantity }}</p></td>
+         <td>   <p>Total Price: ₹{{ car.quantity * car.car.price | number }}</p></td>
+            </tr>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,64 @@
+
+   <div class="forgot-page">
+    <div class="forgot-container">
+      <h2>RESET PASSWORD</h2>
+      <form [formGroup]="forgotPasswordForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="userId">Dealer ID</label>
+          <input type="text" id="userId" formControlName="userId" class="form-control" placeholder="Enter ID" />
+          <div *ngIf="forgotPasswordForm.get('userId')?.invalid && forgotPasswordForm.get('userId')?.touched" class="error">
+            <small class="error" *ngIf="forgotPasswordForm.get('userId')?.hasError('required')">Id is required.</small>
+          </div>
+        </div> 
+        
+        <div class="form-group">
+          <label for="username">Dealer Name</label>
+          <input type="text" id="username" formControlName="username" class="form-control" placeholder="Enter Name" />
+          <div *ngIf="forgotPasswordForm.get('username')?.invalid && forgotPasswordForm.get('username')?.touched" class="error">
+            <small class="error" *ngIf="forgotPasswordForm.get('username')?.hasError('required')">Name is required.</small>
+          </div>
+        </div> 
+
+        <!-- <div class="form-group">
+          <label for="oldpassword">Old Password</label>
+          <input type="password" id="oldpassword" formControlName="password" class="form-control" placeholder="Enter old password" />
+          <div *ngIf="forgotPasswordForm.get('oldpassword')?.invalid && forgotPasswordForm.get('oldpassword')?.touched" class="text-danger">
+            <small class="error" *ngIf="forgotPasswordForm.get('oldpassword')?.hasError('required')">Password is required.</small>
+            <small class="error" *ngIf="forgotPasswordForm.get('oldpassword')?.hasError('minlength')">Password must be at least 6 characters long.</small>
+          </div>
+        </div> -->
+
+
+        <div class="form-group">
+          <label for="oldPassword">Old Password</label>
+          <input type="password" id="oldPassword" formControlName="oldPassword" class="form-control" placeholder="Enter old password" />
+          <div *ngIf="forgotPasswordForm.get('oldPassword')?.invalid && forgotPasswordForm.get('oldPassword')?.touched" class="text-danger">
+            <small class="error" *ngIf="forgotPasswordForm.get('oldPassword')?.hasError('required')">Password is required.</small>
+            <small class="error" *ngIf="forgotPasswordForm.get('oldPassword')?.hasError('minlength')">Password must be at least 6 characters long.</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">New Password</label>
+          <input type="password" id="password" formControlName="password" class="form-control" placeholder="Enter new password" />
+          <div *ngIf="forgotPasswordForm.get('password')?.invalid && forgotPasswordForm.get('password')?.touched" class="text-danger">
+            <small class="error" *ngIf="forgotPasswordForm.get('password')?.hasError('required')">Password is required.</small>
+            <small class="error" *ngIf="forgotPasswordForm.get('password')?.hasError('minlength')">Password must be at least 6 characters long.</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" formControlName="confirmPassword" class="form-control" placeholder="Enter confirm password"/>
+          <div *ngIf="forgotPasswordForm.get('confirmPassword')?.invalid && forgotPasswordForm.get('confirmPassword')?.touched" class="text-danger">
+            <small class="error" *ngIf="forgotPasswordForm.get('confirmPassword')?.hasError('required')">Password is required.</small>
+            <small class="error" *ngIf="forgotPasswordForm.get('confirmPassword')?.hasError('minlength')">Password must be at least 6 characters long.</small>
+          </div>
+          <div *ngIf="!passwordMatch && forgotPasswordForm.get('confirmPassword')?.touched" class="error">
+            <small class="error">Passwords do not match.</small>
+          </div>
+        </div>
+        <button type="submit" (onclick)="navigateToLogin()" [disabled]="forgotPasswordForm.invalid">Submit</button>
+      </form>
+    </div>
+</div>

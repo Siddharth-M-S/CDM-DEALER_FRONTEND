@@ -1,0 +1,52 @@
+<div class="container viewcarcont">
+  <div class="head">
+    <br>
+  
+   
+    <h1 >VIEW CAR AVAILABILITY</h1>
+    <div class="search">
+      <input type="text"
+    [(ngModel)]="searchText"
+    (input)="filterCars()"
+    placeholder="search car name..."  
+    class="search-bar"/>
+ 
+   
+    <button class="cart-icon-btn" (click)="goToCart()"><mat-icon class="cart-icon">shopping_cart</mat-icon></button>
+   
+    </div>
+    </div>
+   
+ 
+  <div class="car-list hidescrolliconforedge hidescrollicon">
+    <ng-container *ngFor="let car of filteredCars">
+      <div class="car-item" *ngIf="car.available >= 2">
+     
+        <!-- <div class="car-img"> -->
+          <div>
+          <h3 style="color: orange;padding-left: 29px;" ><i>{{ car.name }}</i></h3>
+          <!-- <img [src]="car.imgUrl" alt="{{ car.model }}" width="200" height="150" /> -->
+          <img src="assets/triber.jpg" alt="Lamborghini Revuelto" width="250px"/>
+        </div>
+        <div class="car-details">
+          <p><strong>Manufacturer:</strong> {{ car.brand }}</p>
+          <p><strong>Year:</strong> {{ car.year }}</p>
+          <p><strong>Price:</strong> ₹{{ car.price | number }}</p>
+          <p><strong>Color:</strong> {{ car.colors }}</p>
+          <p><strong>No of Seater:</strong> {{ car.seaters }}</p>
+          <p>
+            <strong><label for="qty">Quantity: </label></strong>
+            <input type="number" [(ngModel)]="car.quantity" (change)="updateQuantity(car, car.quantity)" min="1" />
+          </p>
+         
+          <p *ngIf="car.showError" class="error">Quantity should not be less than 2!</p>
+          <p><strong><label for="price">Total Price: </label></strong><button class="total-price-button">₹{{ car.quantity * car.price | number }}</button></p>
+          <button class="add-to-cart-btn" (click)="addToCart(car)">
+            <b>ADD TO CART</b>
+          </button>
+        </div>  
+      </div>
+      <p *ngIf="filteredCars.length === 0" class="no-results">No cars found!</p>
+      </ng-container>
+      </div>
+

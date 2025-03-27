@@ -1,0 +1,26 @@
+<div class="forgot-page">
+    <div class="forgot-container">
+      <h2>FORGOT PASSWORD</h2>
+      <form [formGroup]="forgotpg" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="userId">Dealer ID</label>
+          <input type="text" id="userId" formControlName="userId" class="form-control" placeholder="Enter ID" />
+          <div *ngIf="forgotpg.get('userId')?.invalid && forgotpg.get('userId')?.touched" class="error">
+            <small *ngIf="forgotpg.get('userId')?.hasError('required')">Id is required.</small>
+          </div>
+        </div>
+ 
+        <div class="form-group">
+          <label for="useremail">Dealer Email</label>
+          <input type="email" id="useremail" formControlName="useremail" class="form-control" placeholder="Enter Email" />
+          <div *ngIf="forgotpg.get('useremail')?.invalid && forgotpg.get('useremail')?.touched" class="error">
+            <small *ngIf="forgotpg.get('useremail')?.hasError('required')">Email is required.</small>
+            <small *ngIf="forgotpg.get('useremail')?.hasError('email')">Enter a valid email.</small>
+          </div>
+        </div>
+        <button type="submit" (onclick)="navigateToLogin()" [disabled]="forgotpg.invalid">Submit</button>
+      </form>
+    </div>
+  </div>
+ 
+ 

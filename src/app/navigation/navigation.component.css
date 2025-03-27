@@ -1,0 +1,150 @@
+.navbar {
+  background-color: #000000;
+  width: 100%;
+  padding: 0;
+  height: 8vh;
+  display: flex;
+  justify-content: space-between; /* Space between left and right items */
+  align-items: center;
+  border-bottom: 2px solid rgb(72, 67, 59);
+}
+ 
+/* Router Class */
+.routerclass {
+  height: 92vh;
+  overflow-y: scroll;
+}
+ 
+/* Navigation Container */
+.navigation {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+ 
+/* Navbar Links Styling */
+.navbar ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center; /* Center the navbar items */
+  align-items: center;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: bold;
+  font-size: 40px;
+  flex: 1; /* Take up all the available space */
+}
+ 
+.navbar ul li {
+  display: inline-block;
+  margin: 0 15px;
+}
+ 
+.navbar ul li a {
+  text-decoration: none;
+  color: white;
+  font-size: 18px;
+  padding: 10px 20px;
+  text-align: center;
+}
+ 
+.navbar ul li a:hover {
+  background-color: #e67e22;
+  border-radius: 5px;
+}
+ 
+.navbar ul li .active {
+  color: #414140;
+  font-weight: bold;
+  border-bottom: 3px solid #333;
+}
+ 
+/* Right Section of Navbar (Logout + Profile) */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* Align items to the right */
+  margin-right: 15px; /* Space from the right edge */
+}
+ 
+/* Container for Logout and Profile Icon (to space them apart) */
+.navbar-right-items {
+  display: flex;
+  align-items: center;
+}
+ 
+/* Profile Icon Styling */
+.profile-btn {
+  font-size: 30px; /* Size of the profile icon */
+  color: white;
+  background-color: #000000;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  margin-left: 10px; /* Space between the logout button and profile icon */
+}
+ 
+.profile-btn:hover {
+  background-color: #e67e22;
+  border-radius: 5px;
+}
+ 
+/* Active/Focus State for Navbar and Profile Button */
+.navbar ul li a:active,
+.navbar ul li a:focus,
+.profile-btn:active,
+.profile-btn:focus {
+  background-color: #f17c15 !important;
+  color: white !important;
+  border-radius: 5px;
+}
+ 
+/* Close Button in Profile Popup */
+.close-btn {
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  justify-content: center;
+  align-items: center;
+}
+ 
+/* Profile Container Styling */
+.profile-container {
+  position: absolute;
+  top: 60px;
+  right: 20px;
+  background-color: #1c1c1c;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #f39c12;
+  width: 300px;
+  text-align: left;
+}
+ 
+.profile-container h2 {
+  color: #f39c12;
+  text-align: center;
+}
+ 
+.profile-container p {
+  font-size: 16px;
+  margin: 5px 0;
+}
+
+.logout-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  color: white;
+  font-size: 45px;
+  margin-top: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+.logout-icon:hover {
+  color: #f39c12;
+}

@@ -1,1 +1,102 @@
-/* You can add global styles to this file, and also import other style files */
+html, body { height: 100%;font-family: 'Times New Roman', Times, serif; }
+body { margin: 0; font-family: 'Times New Roman', Times, serif; }
+.container {
+  background-color: #111010; 
+  color: white;            
+  height: 100vh;
+  width: 100%;
+}
+h1{
+  font-size: 20px;
+  color: white;
+  text-align: center;
+  padding-top: 10px;
+  padding: 10px;
+}
+h2 
+{
+  text-align: center;
+  color: #f39c12;  
+  font-size: 30px;
+}
+.popup 
+{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 2px #f39c12;
+  box-shadow: 0 0 16px #f39c12;
+  background-color: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.popup-content 
+{
+  color: white; 
+  border-radius: 2px #f39c12;
+  border-radius: 10px;
+  padding: 15px;
+  width: 400px;
+  border:10px;
+  box-shadow: 0 0 10px #f39c12; 
+  background-color: rgba(0,0,0,0.7);
+  text-align: center;
+}
+.popup-content h3 
+{
+  color: #f39c12;          
+  font-size: 24px;
+}
+.popup-content form 
+{
+  display: flex;
+  flex-direction: column;
+}
+.popup-content label 
+{
+  margin-top: 10px;
+  color: #f39c12;
+}     
+.popup-content input 
+{
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 5px;
+  border: 1px solid #f39c12;
+  background-color: #333;
+  color: white;
+}
+.popup-content button 
+{
+  margin-top: 15px;
+  padding: 10px;
+  background-color: #f39c12;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.popup-content button:hover 
+{
+  background-color: #f39c12;
+}
+.error 
+{
+  color: red;
+  font-size: 14px;
+  margin-top: 5px;
+}
+.hidescrollicon::-webkit-scrollbar 
+{
+  display: none;
+}
+.hidescrolliconforedge 
+{
+  -ms-overflow-style: none; 
+  scrollbar-width: none;  
+}

@@ -1,0 +1,101 @@
+
+.container {
+  overflow: hidden;
+  display:flex;
+  flex-direction: column;
+}
+.history {
+  height: 100%;
+}
+.history h1{
+  margin: 15px;
+  padding: 0;
+}
+.containerhist{
+  height: 92vh; 
+}
+.empty,.order-history
+{
+    display: flex; 
+    flex-direction: column;
+    height: 90%;
+    padding: 10px;
+    overflow-y: scroll;
+    scrollbar-width: none;
+    overflow-y: scroll;
+  scrollbar-color:black transparent; 
+}
+.order-history
+{
+  margin-left: 10%;
+  padding-bottom: 15px;
+}
+
+.order-item 
+{
+  background-color: #141313;
+  padding: 12px;
+  padding-left: 30px;
+  padding-right: 30px;
+  margin: 15px 0;
+  margin-left: 50px;
+  border-radius: 10px;
+  border: 2px solid #f39c12;
+  box-shadow: 0 0 16px #f39c12;
+  width: 80%;
+}
+  .order-item p{
+    margin-top: 2px;
+    margin-bottom: 2px;
+  }
+
+  .order-item h3{
+    margin-top: 8px;
+    margin-bottom: 5px;
+    font-size: 18px;
+  }
+  
+  .order-header h4{
+    margin-top: 2px;
+    margin-bottom: 0px;
+    color: #f39c12;
+    text-align: center;
+    font-size: 20px;
+    padding: 2px;
+  }
+  
+  .order-header {
+    border-bottom: 1px solid #ddd;
+    padding: 2px;
+  }
+  
+  .order-details h4{
+    margin-top: 2px;
+    margin-bottom:2px;
+  }
+  
+  .order-car {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  
+  .order-car img {
+    margin-right: 10px;
+    border-radius: 5px;
+  }
+  
+  h3 {
+    color: #00aaff;
+    font-size: 1.2em;
+  }
+  
+  .order-car {
+    display: flex;
+    align-items: center;
+    gap: 15px; 
+  }
+  .order-car p {
+    margin: 0 10px; 
+    font-size: 16px;
+  }

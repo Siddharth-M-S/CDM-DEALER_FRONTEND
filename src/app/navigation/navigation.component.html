@@ -1,0 +1,77 @@
+<!-- <div class="navigation">
+    <div class="navbar">
+      <ul>
+        <li><a [routerLink]="['/navigation/home']" routerLinkActive="router-link-active"><b>HOME</b></a></li>
+        <li><a [routerLink]="['/navigation/viewcar']" routerLinkActive="router-link-active"><b>VIEW CAR</b> </a></li>
+        <li><a [routerLink]="['/navigation/cart']" routerLinkActive="router-link-active"><b>CART</b></a></li>
+        <li><a [routerLink]="['/navigation/myorders']" routerLinkActive="router-link-active"><b>MY ORDERS</b> </a></li>
+        <li><button class="profile-btn" (click)="toggleProfile()"><b>PROFILE</b></button></li>
+        <li><a href="#" (click)="logout()"><b>LOGOUT</b>  </a></li>
+      </ul>
+    </div>
+
+    <div class="popup" *ngIf="showProfile">
+        <div class="popup-content">
+            <span class="close-btn" (click)="toggleProfile()">&times;</span>
+            <h2 style="color: white;">Profile Details</h2>
+            <hr>
+            <p><strong>Name:</strong> {{ DealerName }}</p>
+            <p><strong>Email:</strong> {{email }}</p>
+            <p><strong>Phone:</strong> {{ phoneno }}</p>
+            <p><strong>Dealer ID:</strong> {{ DealerId}}</p>
+        </div>
+      </div>
+      <div class="routerclass hidescrolliconforedge hidescrollicon">
+
+        <router-outlet></router-outlet>
+        <img class="profileimg" src="assets/profile.png" (click)="toggleProfile()" alt="Profile" width="250px"/>
+      </div>
+</div>
+
+
+ -->
+
+
+
+
+
+
+
+ 
+ <div class="navigation">
+  <div class="navbar">
+    <ul class="navs">
+      <li><a [routerLink]="['/navigation/home']" routerLinkActive="router-link-active">HOME</a></li>
+      <li><a [routerLink]="['/navigation/viewcar']" routerLinkActive="router-link-active">VIEW CAR</a></li>
+      <li><a [routerLink]="['/navigation/cart']" routerLinkActive="router-link-active">CART</a></li>
+      <li><a [routerLink]="['/navigation/myorders']" routerLinkActive="router-link-active">MY ORDERS</a></li>
+      <!-- <li><a [routerLink]="['/navigation/logout']" routerLinkActive="router-link-active">LOGOUT</a></li> -->
+    </ul>
+    <!-- Right-aligned section containing Logout and Profile -->
+    <div class="navbar-right">
+      <div class="navbar-right-items">
+        <li><button class="profile-btn" (click)="toggleProfile()"><i class="material-icons">account_circle</i></button></li>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="popup" *ngIf="showProfile">
+    <div class="popup-content">
+        <mat-icon class="close-icon" (click)="toggleProfile()" aria-label="Close">close</mat-icon>
+
+        <h2>PROFILE DETAILS</h2>
+        <div class="profile-details">
+            <p><strong>Dealer ID : </strong> {{ DealerId }}</p>
+            <p><strong>Name : </strong> {{DealerName }}</p>
+            <p><strong>Email : </strong> {{ email }}</p>
+            <p><strong>Phone : </strong> {{ phoneno }}</p>
+        </div>
+        <a href="#" class="logout-icon" (click)="logout()">
+            <mat-icon aria-hidden="false" aria-label="Logout">exit_to_app</mat-icon>
+        </a>
+    </div>
+</div>
+
+<div class="routerclass">
+    <router-outlet></router-outlet>
+</div>
